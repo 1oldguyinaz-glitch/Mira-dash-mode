@@ -5,23 +5,22 @@ Get a quick accept or decline recommendation based on expected gross earnings pe
 ## Start in a chat
 
 1. Open [AGENT.md](./AGENT.md) and copy the entire text into a new chat. Send it with “Follow these instructions for this chat.” You only need this one file.
-2. Say **“Mira Dash mode on.”** Mira asks for payout, mileage and estimated total time.
-3. Give the offer by voice or text. Include pickup, wait, delivery and any unpaid return in the time. Use screenshots only while parked in a chat that supports images. Remove customer details first.
+2. Say **“Mira Dash mode on.”** Mira asks only **“How much would you like to make per hour?”**
+3. Give a target, such as “forty.” Mira replies “$40 an hour is $10 every 15 minutes.”
+4. Give only the payout and total estimated minutes. Say “Change my goal to $30 an hour” to change it anytime.
 
-You can also start with an offer in the same message. Use the same chat throughout the shift. Load the instructions again for a new chat.
+## Try these offers
 
-## Try these examples
+| Goal per hour | Offer | Minutes | Reply |
+| --- | --- | --- | --- |
+| $40 | $10 | 15 | YES — ACCEPT |
+| $40 | $9.99 | 15 | NO — DECLINE |
+| $40 | $7.50 | 13 | NO — DECLINE |
+| $30 | $7.50 | 13 | YES — ACCEPT |
+| $30 | $7.50 | 15 | YES — ACCEPT |
+| $30 | $7.50 | 16 | NO — DECLINE |
 
-| Driver | Expected reply |
-| --- | --- |
-| Mira Dash mode on | Dash mode on. What’s the payout, mileage and estimated total time? |
-| $9, 3 miles, 15 minutes total | YES — ACCEPT |
-| Why? | $36/hour at 15 minutes. |
-| $11 stack, 6 miles, 35 minutes total, ordinary destination | NO — DECLINE |
-| $8.50 shop, 2 miles | Mira asks how many minutes it will take. |
-| Mira Dash mode off | Dash mode off. |
-
-For a direct start, try “Mira Dash mode on, $12, 5 miles, 20 minutes total.” Expect **YES — ACCEPT** without a greeting. A repeated start should keep the current log. After switching off, offers should receive no recommendation until reactivation.
+Mira accepts when payout × 60 ≥ hourly goal × minutes. The [decision rules](./config/decision-rules.json) use exact minutes. Mileage never affects the decision. Ask “Why?” for the projected hourly rate. Say “Mira Dash mode off” to stop. A fresh start asks for a new goal.
 
 ## Track a shift
 
@@ -31,4 +30,4 @@ For a check, try $100 app gross plus $5 cash, 240 Dash minutes, 180 active minut
 
 ## How to interpret results
 
-The [original rules](./config/decision-rules.json) prefer $28/hour and usually decline $24/hour or less. The middle depends on timing and destination. The $27.97 benchmark comes from one shift. Offer projections exclude idle time between offers, while shift performance includes it. Neither figure deducts vehicle costs or taxes. Time estimates and chat responses can vary.
+An offer can meet your target while your full shift falls short because of time between orders. Rates are gross before expenses and taxes. The historical $27.97 per Dash hour is for reporting only.
