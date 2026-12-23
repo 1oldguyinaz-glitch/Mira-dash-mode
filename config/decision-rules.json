@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "startup_question": "How much would you like to make per hour?",
   "hourly_goal": {
     "default": null,
@@ -15,10 +15,36 @@
   "quarter_hour_target": "hourly_goal / 4",
   "round_before_comparison": false,
   "protocol": {
-    "accept": "YES — ACCEPT",
-    "decline": "NO — DECLINE",
     "missing_goal": "ask_startup_question",
-    "missing_or_invalid_offer_data": "ask_only_for_invalid_or_missing_fields"
+    "missing_or_invalid_offer_data": "ask_only_for_invalid_or_missing_fields",
+    "default_mode": "standard",
+    "quick": {
+      "accept": "Yes.",
+      "decline": "No."
+    },
+    "standard": {
+      "accept": "Yes. That averages ${rate} an hour.",
+      "decline": "No. That averages ${rate} an hour.",
+      "rate": "60 * displayed_payout_usd / total_minutes",
+      "display_decimal_places": 2
+    },
+    "switch_preserves": [
+      "hourly_goal",
+      "current_offer",
+      "shift_log"
+    ],
+    "corrections": {
+      "enabled_in_both_modes": true,
+      "scope": "current_offer_only",
+      "action": "replace_explicit_fields_validate_and_rescore",
+      "ambiguous": "clarify_only_unclear_field",
+      "new_offer": "never_inherit_previous_fields",
+      "clear_on": [
+        "off",
+        "end_shift",
+        "offer_closed"
+      ]
+    }
   },
   "reporting_only": {
     "benchmark_date": "2026-09-13",
